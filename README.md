@@ -8,7 +8,7 @@
 
 <a href="https://github.com/artemoffM8/ORBIT-Observatory/releases/tag/v1.0.0"><img src="images/observatory.jpg" width="100%" alt="ORBIT Observatory in Chamonix, showing a predicted 1.61-second satellite transit across the Moon and a timeline of the next 24 hours"></a>
 
-**macOS 14+** &nbsp; / &nbsp; Apple silicon &nbsp; / &nbsp; SwiftUI · Metal · SGP4 &nbsp; / &nbsp; English
+**macOS 14+** &nbsp; / &nbsp; Apple silicon &nbsp; / &nbsp; SwiftUI · Metal · SGP4 &nbsp; / &nbsp; English &nbsp; / &nbsp; [OrbitTrace source](https://github.com/artemoffM8/OrbitTrace)
 
 </div>
 
@@ -22,6 +22,25 @@ Rewind compares direction, time and angular distance, then lists the satellites 
 | --- | --- |
 | [![Rewind lists the ISS and the docked Crew Dragon 13 for the same arc](images/rewind.jpg)](images/rewind.jpg) | [![Illustrative ISS model flying above the sunlit limb of Earth](images/in-orbit.jpg)](images/in-orbit.jpg) |
 | Try a sample, draw your own path or refine the time. | Rotate the model, replay the ascent or return to the horizon. |
+
+## [OrbitTrace](https://github.com/artemoffM8/OrbitTrace) · Inside Rewind
+
+OrbitTrace is the open-source Swift package behind the satellite search. It runs offline on macOS 14+ and uses SGP4 to predict which satellites could have crossed your sky.
+
+**Does drawing faster change the result?** The [matcher](https://github.com/artemoffM8/OrbitTrace/blob/main/Sources/OrbitTrace/TraceMatcher.swift#L35) samples the sketch and each predicted arc at 17 points spaced by angular distance. It ignores pen speed. If you remember how long the pass lasted, you can enter that estimate separately.
+
+**Why keep two names for one light?** The preview above shows both catalog entries. The package keeps the full ranking and offers [optional grouping](https://github.com/artemoffM8/OrbitTrace/blob/main/Sources/OrbitTrace/StationGrouping.swift) for objects less than 1 km from the ISS or Tiangong at all 17 time samples. Formation pairs such as TerraSAR-X and TanDEM-X stay separate.
+
+| Benchmark on 1,295 simulated tracks | Result |
+| --- | ---: |
+| Correct first choice without a duration | 1,264 |
+| Correct first choice with a duration estimate | 1,267 |
+| Strong matches with the true satellite in the catalog | 599 correct, 0 wrong |
+| Strong matches after removing the true satellite | 12 wrong |
+
+The same orbital model generated and matched these tracks. **Real-world identification accuracy remains unmeasured.** A separate [Skyfield check](https://github.com/artemoffM8/OrbitTrace#independent-geometry-check) compares positions at six observing sites.
+
+**[Run the benchmark](https://github.com/artemoffM8/OrbitTrace#try-it)** with `./check.sh` from the package root. The [tests](https://github.com/artemoffM8/OrbitTrace/tree/main/Tests/OrbitTraceTests) require full Xcode and run offline.
 
 ## A night in Chamonix
 
@@ -52,6 +71,6 @@ For an upcoming night, choose a site, inspect the skyline and bookmark events. O
 
 ---
 
-This repository contains the showcase, user guide and credits. The [release](https://github.com/artemoffM8/ORBIT-Observatory/releases/tag/v1.0.0) includes the compiled Mac app, two films and checksums. Application source stays private.
+This repository contains the showcase, user guide and credits. The [release](https://github.com/artemoffM8/ORBIT-Observatory/releases/tag/v1.0.0) includes the compiled Mac app, two films and checksums. The Mac app source stays private. [OrbitTrace](https://github.com/artemoffM8/OrbitTrace) is available separately under the [MIT license](https://github.com/artemoffM8/OrbitTrace/blob/main/LICENSE).
 
 Orbital elements from USSPACECOM / Space-Track.org via CelesTrak. Lunar maps from NASA GSFC and Arizona State University. [Full credits](credits/Credits.txt) · [SGP4](credits/SGP4-LICENSE.txt) · [Star catalog](credits/D3-Celestial-LICENSE.txt) · [Globe textures](credits/THREE-LICENSE.txt)
