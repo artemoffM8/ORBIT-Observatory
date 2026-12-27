@@ -14,13 +14,13 @@
 
 > **Public preview 1.0.0** · The app is ad hoc signed and has no Apple notarization. macOS may block it. You can explore the full gallery and both films without installing anything. [Build details and known limits](docs/verification.md)
 
-## One line in the sky, two possible answers
+## One line in the sky, two catalog entries
 
-The line below fits both the ISS and Crew Dragon 13. Rewind compares direction, time and angular distance, then shows both candidates. Pick one to replay the pass and follow it from the mountains to orbit.
+Rewind compares direction, time and angular distance, then lists the satellites that fit your line. The line below fits the ISS and Crew Dragon 13. The Dragon was docked to the station that day, so both entries share one orbit and an observer sees a single point of light. Pick a candidate to replay the pass and follow it from the mountains to orbit.
 
 | **01 &nbsp; Trace the pass** | **02 &nbsp; Follow the candidate** |
 | --- | --- |
-| [![Rewind offers two candidates for the same arc](images/rewind.jpg)](images/rewind.jpg) | [![Illustrative ISS model flying above the sunlit limb of Earth](images/in-orbit.jpg)](images/in-orbit.jpg) |
+| [![Rewind lists the ISS and the docked Crew Dragon 13 for the same arc](images/rewind.jpg)](images/rewind.jpg) | [![Illustrative ISS model flying above the sunlit limb of Earth](images/in-orbit.jpg)](images/in-orbit.jpg) |
 | Try a sample, draw your own path or refine the time. | Rotate the model, replay the ascent or return to the horizon. |
 
 ## A night in Chamonix
