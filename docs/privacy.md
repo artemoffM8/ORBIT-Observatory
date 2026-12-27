@@ -4,15 +4,17 @@
 
 ## What stays on the Mac
 
-The bundled demo works offline. Custom sites, local GP imports, plans and drawn paths are session data. ORBIT does not send them to a server. It uses no analytics SDK, asks for no location permission and requires no account.
+The bundled demo works offline. Local GP imports, plans and drawn paths are session data. Your place is used for one session unless you choose **Remember this place on this Mac**. ORBIT does not send any of this to a server. It uses no analytics SDK, asks for no location permission and requires no account.
 
-The app saves interface preferences, first-run status, refresh preferences, the last check time and a brief update status. Validated public orbital data can be cached in the app's local container. ORBIT can reuse that cache while it covers the current time. Restoring the bundled replay pauses auto-refresh and switches to the demo for this session.
+A remembered place is one record in the app's private folder: a city name, or the latitude and longitude of a custom point. The folder is marked to be excluded from backups. The file is not separately encrypted. **Forget saved place** deletes it. No location history is kept.
+
+The app saves interface and language preferences, first-run status, refresh preferences, the last check time and a brief update status. Validated public orbital data can be cached in the app's local container. ORBIT can reuse that cache while it covers the current time. Restoring the bundled replay pauses auto-refresh and switches to the demo for this session.
 
 ## Optional network access
 
-**Get current orbits** requests the [CelesTrak active GP group](https://celestrak.org/NORAD/documentation/gp-data-formats.php) over HTTPS. The request asks for the same public list for every site. The service receives normal network information including your IP address and an app user agent. The client uses an ephemeral session, disables cookies and declines redirects.
+A check requests public orbital elements over HTTPS from the [CelesTrak](https://celestrak.org/NORAD/documentation/gp-data-formats.php) Active or Visual group or from [SatNOGS DB](https://db.satnogs.org/about/). **Automatic** tries CelesTrak Active, SatNOGS, then CelesTrak Visual and stops at the first valid catalog, so one check can reach both providers. Choosing a source limits requests to that source. You confirm a change of source before it replaces your catalog. The request asks for the same public list for every site. The service receives normal network information including your IP address and an app user agent. The client uses an ephemeral session, disables cookies and declines redirects.
 
-**Auto-refresh from CelesTrak** starts off. When enabled, it checks for updates on activation and near the end of orbit coverage while Observatory is active. Checks are limited to one attempt per two hours, including failed attempts. Automatic replacement is deferred for a local import, an existing plan or an active replay. Errors stop automatic checks.
+Automatic checks start off. Checks normally wait at least two hours per source. If the server sends no response, you can retry manually after 15 minutes. Automatic replacement is deferred for a local import, an existing plan or an active replay. Errors stop automatic checks.
 
 If the service declines access, ORBIT keeps the current catalog. Use the offline replay or a recent GP JSON file you already have. Avoid repeated requests.
 

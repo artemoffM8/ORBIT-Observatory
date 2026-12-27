@@ -1,10 +1,10 @@
 # What we checked
 
-[Gallery](../README.md) · [Release files](https://github.com/artemoffM8/ORBIT-Observatory/releases/tag/v1.0.0) · [Data and privacy](privacy.md)
+[Gallery](../README.md) · [Release files](https://github.com/artemoffM8/ORBIT-Observatory/releases/tag/v1.3.0) · [Data and privacy](privacy.md)
 
-## Preview build 12
+## Preview build 16
 
-The English app targets macOS 14 or later on Apple silicon with Metal. A clean Release build was produced with Xcode 27.3. We launched the unzipped application on a Mac, imported a full public catalog, restored the built-in replay, searched for NORAD 50199 and opened its transit in the telescope. Other Mac models and the minimum macOS version have not been independently tested.
+The app in English and Russian targets macOS 14 or later on Apple silicon with Metal. A clean Release build was produced with Xcode 27.3. We launched the unzipped application on a Mac, traced a pass, flew to the matching satellite and returned to the same line. We opened lunar and solar transits, eclipses and Duet in the app. Other Mac models and the minimum macOS version have not been independently tested.
 
 The build has an ad hoc signature. It lacks Developer ID signing and Apple notarization, so macOS may block launch after download. Keep system protections enabled. [Apple's guide to downloaded apps](https://support.apple.com/en-us/102445)
 
@@ -26,10 +26,16 @@ These trials use synthetic observations generated from the same model used for m
 
 ## Other checks
 
-- 37 XCTest cases passed. Navigation checks covered 630 scene transitions. Planner checks covered 273 windows across 13 sites and three skyline profiles.
-- A recorded CelesTrak response with 17,004 records produced a validated set of 1,536 satellites. The live endpoint returned HTTP 403 during the Mac test. Automatic checks paused and the last usable catalog remained available. A successful live download remains unverified.
-- Both silent H.264 films contain 720 frames over 24 seconds at 30 fps. Every frame was decoded and timestamps were checked. Each film has one video track.
+- 119 XCTest cases passed. Navigation checks covered 630 scene transitions. Planner checks covered 273 windows across 13 sites and three skyline profiles.
+- **Live downloads** · On 27 December 2026 a CelesTrak Visual request succeeded. Later that day CelesTrak did not respond. Automatic then offered a SatNOGS catalog with 932 objects, and the previous catalog stayed in place until we accepted it. An earlier request for the CelesTrak Active group returned HTTP 403.
+- Both silent H.264 films from version 1.0.0 contain 720 frames over 24 seconds at 30 fps. Every frame was decoded and timestamps were checked. Each film has one video track.
 - Independent usability testing with first-time observers is still needed. The built-in task comparison is available for that work.
+
+## Transits and eclipses
+
+We repeated the solar transit search with separate Python code, Skyfield 1.55 and the JPL DE421 ephemeris. For Chamonix on 27 December 2026 it covered all 1,536 satellites in the CelesTrak Active part of the bundled catalog. It found the same 12 crossings as ORBIT, with the whole Sun at least 10° above the horizon. The compared midpoints agree within 0.1 seconds. This checks the calculation. It cannot replace an observation, because errors in the orbit data are larger.
+
+Skyfield also confirmed the maximum of two solar and two lunar eclipses in 2026 and 2027 to within one minute.
 
 ## Limits of the model
 

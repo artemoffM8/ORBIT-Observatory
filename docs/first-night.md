@@ -1,22 +1,30 @@
 # Your first night with ORBIT
 
-[Back to the gallery](../README.md) · [Mac preview](https://github.com/artemoffM8/ORBIT-Observatory/releases/tag/v1.0.0)
+[Back to the gallery](../README.md) · [Mac preview](https://github.com/artemoffM8/ORBIT-Observatory/releases/tag/v1.3.0)
 
-The first screen offers three ways in. Use the question mark next to the ORBIT logo to return to this guide in the app.
+The first screen offers a 60-second tour with a simulated pass over Chamonix. Use the question mark next to the ORBIT logo to open **Quick start** again. To switch between English and Russian, use **ORBIT → Language**.
 
-![Quick start panel offering replay, trace matching and orbit data](../images/guide.jpg)
+![ORBIT Observatory with Rewind, Live Sky and the plan in the top bar](../images/observatory.jpg)
 
 ## Watch a satellite cross the Moon
 
 1. Choose **Explore a 24-hour replay** and keep **Chamonix** selected. For the original demo, use the bundled catalog and the open skyline.
-2. Open **All events** and search for **50199**. Choose **Lunar transit** and open **Telescope**.
+2. Choose **Search events** and look for **50199**. Choose **Lunar transit** and open **Telescope**.
 3. Scrub across the center of the event. The model puts the crossing at 00:49:24.58 local time on 28 December 2026. The time display is more precise than the prediction. The satellite is enlarged for legibility.
 
 ## Identify something you saw
 
-Open **Explore → Rewind**. Choose your site, facing direction and approximate time. Draw in the direction the light traveled. Enter a duration if you remember it. Start with **Show example** to see a complete trace.
+Choose **Rewind** at the top. Choose your site, facing direction and approximate time. Draw in the direction the light traveled. Enter a duration if you remember it. Start with **Show example** to see a complete trace.
 
-If several candidates appear, compare them before choosing **Fly to satellite**. Two objects can travel along almost the same apparent path. A match can also be wrong when the object is absent from the catalog.
+If several candidates appear, compare them before choosing **Fly to satellite**. Two objects can travel along almost the same apparent path. A match can also be wrong when the object is absent from the catalog. After a flight, **Rewind** brings you back to the same line.
+
+Late in the evening every satellite above you can be in the shadow of the Earth. ORBIT then explains why nothing matches and offers the nearest time with a visible pass.
+
+## Find a satellite in front of the Sun
+
+Open **Explore → Solar transits** and choose a crossing. A small error in the orbit or your position can move the whole path off the Sun.
+
+**Never look at the Sun without protection.** Use certified eclipse glasses (ISO 12312-2). A telescope, binoculars or camera needs a solar filter in front of each objective lens. Never use eclipse glasses with optics.
 
 ## Plan a real evening
 

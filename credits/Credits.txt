@@ -1,9 +1,9 @@
-ORBIT 1.0.0  |  Observatory  |  Public preview
+ORBIT 1.3.0  |  Observatory  |  Public preview
 
 Orbital data
 Source of basic orbital elements and catalog information (GP / OMM)
 U.S. Space Command (USSPACECOM), 18th Space Defense Squadron, Space-Track.org,
-via CelesTrak. Accessed 25–27 December 2026 UTC for the three offline datasets.
+via CelesTrak. Accessed 25–27 December 2026 UTC for the four offline datasets.
 https://www.space-track.org/documentation
 https://celestrak.org/NORAD/documentation/gp-data-formats.php
 Predictions, filters, rankings, illustrations and errors are ORBIT’s own.
@@ -12,6 +12,9 @@ No agency or data provider endorses ORBIT.
 FirstLight.json · 1,536 unique NORAD identifiers from the CelesTrak active GP group.
 Selected on 27 December 2026 UTC for this release. Epochs 26–27 December UTC.
 https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=JSON
+Visual.json · CelesTrak visual group dated 27 December 2026 UTC. The offline
+replay adds 129 unique low-orbit objects after applying the same checks as Active.
+https://celestrak.org/NORAD/elements/gp.php?GROUP=visual&FORMAT=JSON
 Different catalog entries may have indistinguishable paths. Historical tests use
 the following two fixtures.
 Rewind.json · 48 unique objects selected from public CelesTrak GP groups.
@@ -28,7 +31,7 @@ Hubble Space Telescope  https://celestrak.org/NORAD/elements/gp.php?CATNR=20580&
 ISS (ZARYA)             https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=JSON
 Aqua                    https://celestrak.org/NORAD/elements/gp.php?CATNR=27424&FORMAT=JSON
 Tiangong (Tianhe)       https://celestrak.org/NORAD/elements/gp.php?CATNR=48274&FORMAT=JSON
-The URLs return changing elements. A public catalog refresh is optional. Only the active GP set is requested.
+The URLs return changing elements. A public catalog refresh is optional. The CelesTrak option requests either the Visual or Active GP set in CSV format. The SatNOGS option is described below.
 https://celestrak.org/NORAD/documentation/gp-data-formats.php
 
 Dynamics
@@ -85,3 +88,24 @@ Cross-checks used Skyfield 1.55 with a sample of JPL DE430, the NASA GSFC
 March 2026 eclipse diagram and the local solar eclipse table for Reykjavik.
 https://eclipse.gsfc.nasa.gov/LEplot/LEplot2001/LE2026Mar03T.pdf
 https://www.timeanddate.com/eclipse/in/iceland/reykjavik?iso=20260812
+
+Optional SatNOGS DB data
+SatNOGS DB contributors, https://db.satnogs.org/about/
+https://db.satnogs.org/api/tle/
+Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+The local cache is filtered, deduplicated and converted from TLE to GP
+fields for SGP4. The same license applies to this adapted SatNOGS data.
+SatNOGS downloads are optional and are not bundled in the application.
+
+Brightness estimates
+The ISS estimate uses a standard magnitude and a cosine phase correction.
+For supported Starlink and OneWeb designs, ORBIT uses the full fitted phase
+curve over the observed angle range. Beyond that range, it holds the nearest
+endpoint value. Distance and atmospheric extinction still apply.
+https://pkg.go.dev/github.com/Bugs5382/go-astronomy@v1.2.0/satellite
+https://arxiv.org/abs/2210.17268
+https://arxiv.org/abs/2306.06657
+https://arxiv.org/abs/2203.05513
+https://doi.org/10.1364/AO.28.004735
+No MMT-9 or McCants database is distributed.
