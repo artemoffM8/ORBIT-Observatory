@@ -1,0 +1,57 @@
+<div align="center">
+
+# ORBIT Observatory
+
+**What flew across the sky?** Draw the path you saw, compare possible matches and fly up to the satellite.
+
+[**Get the Mac preview**](https://github.com/artemoffM8/ORBIT-Observatory/releases/tag/v1.0.0) &nbsp; · &nbsp; [Watch the 24-second film](https://github.com/artemoffM8/ORBIT-Observatory/releases/download/v1.0.0/ORBIT-Observatory.mp4) &nbsp; · &nbsp; [Vertical cut](https://github.com/artemoffM8/ORBIT-Observatory/releases/download/v1.0.0/ORBIT-Observatory-Vertical.mp4) &nbsp; · &nbsp; [First night guide](docs/first-night.md)
+
+<a href="https://github.com/artemoffM8/ORBIT-Observatory/releases/tag/v1.0.0"><img src="images/observatory.jpg" width="100%" alt="ORBIT Observatory in Chamonix, showing a predicted 1.61-second satellite transit across the Moon and a timeline of the next 24 hours"></a>
+
+**macOS 14+** &nbsp; / &nbsp; Apple silicon &nbsp; / &nbsp; SwiftUI · Metal · SGP4 &nbsp; / &nbsp; English
+
+</div>
+
+> **Public preview 1.0.0** · The app is ad hoc signed and has no Apple notarization. macOS may block it. You can explore the full gallery and both films without installing anything. [Build details and known limits](docs/verification.md)
+
+## One line in the sky, two possible answers
+
+The line below fits both the ISS and Crew Dragon 13. Rewind compares direction, time and angular distance, then shows both candidates. Pick one to replay the pass and follow it from the mountains to orbit.
+
+| **01 &nbsp; Trace the pass** | **02 &nbsp; Follow the candidate** |
+| --- | --- |
+| [![Rewind offers two candidates for the same arc](images/rewind.jpg)](images/rewind.jpg) | [![Illustrative ISS model flying above the sunlit limb of Earth](images/in-orbit.jpg)](images/in-orbit.jpg) |
+| Try a sample, draw your own path or refine the time. | Rotate the model, replay the ascent or return to the horizon. |
+
+## A night in Chamonix
+
+Four moments from one observing window. Two satellites approach each other in the sky, a pass clears the skyline, a satellite crosses the Moon and the waning Moon rises over the mountains.
+
+<p align="center">
+  <a href="https://github.com/artemoffM8/ORBIT-Observatory/releases/download/v1.0.0/ORBIT-Observatory.mp4"><img src="images/one-night.gif" width="800" alt="Accelerated preview of the four modeled events in the ORBIT film"></a>
+  <br>
+  <em>Accelerated preview · Full film in <a href="https://github.com/artemoffM8/ORBIT-Observatory/releases/download/v1.0.0/ORBIT-Observatory.mp4">16∶9</a> and <a href="https://github.com/artemoffM8/ORBIT-Observatory/releases/download/v1.0.0/ORBIT-Observatory-Vertical.mp4">9∶16</a> · 24 seconds · 30 fps</em>
+</p>
+
+| **Live Sky** | **Virtual telescope** |
+| --- | --- |
+| [![Twilight sky chart with satellite trajectory and visibility filters](images/sky.jpg)](images/sky.jpg) | [![A modeled crossing of the Moon by STARLINK-3270](images/transit.jpg)](images/transit.jpg) |
+| Find a satellite by name or NORAD ID. See what clears your horizon and which passes might be visible. | Scrub a 1.61-second crossing. The enlarged silhouette helps you follow the predicted path. |
+| **Lunar eclipse · Los Angeles** | **Solar eclipse · Reykjavík** |
+| [![Red Moon in the shadow of Earth](images/eclipse-0.jpg)](images/eclipse-0.jpg) | [![Illustrated solar corona at totality](images/eclipse-1.jpg)](images/eclipse-1.jpg) |
+
+## Try it offline
+
+Choose **Explore a 24-hour replay**, leave the site at **Chamonix** and open **All events**. Search for **50199** and open **Lunar transit**. You can replay the crossing long after the bundled catalog expires.
+
+For an upcoming night, choose a site, inspect the skyline and bookmark events. ORBIT can suggest up to three sessions, check for overlaps and export a calendar file. The orbit window is shown separately from the seven-day planner.
+
+- **Data** · The app includes a dated replay with 1,536 satellites. Live Sky uses your Mac clock and hides satellite predictions outside the available window. A local GP JSON file works offline. Optional CelesTrak refresh can fail with HTTP 403.
+- **Privacy** · No account or GPS required. Orbit calculations and trace matching run on the Mac. Automatic downloads are off by default. [Data and privacy](docs/privacy.md)
+- **Evidence** · See [how Rewind was tested](docs/verification.md), including the cases where the correct satellite was missing. These are modeled observations. Visibility depends on conditions outdoors.
+
+---
+
+This repository contains the showcase, user guide and credits. The [release](https://github.com/artemoffM8/ORBIT-Observatory/releases/tag/v1.0.0) includes the compiled Mac app, two films and checksums. Application source stays private.
+
+Orbital elements from USSPACECOM / Space-Track.org via CelesTrak. Lunar maps from NASA GSFC and Arizona State University. [Full credits](credits/Credits.txt) · [SGP4](credits/SGP4-LICENSE.txt) · [Star catalog](credits/D3-Celestial-LICENSE.txt) · [Globe textures](credits/THREE-LICENSE.txt)
