@@ -1,10 +1,10 @@
 # Your first night with ORBIT
 
-[Back to the gallery](../README.md) · [Mac preview](https://github.com/artemoffM8/ORBIT-Observatory/releases/tag/v1.3.0)
+[Back to the gallery](../README.md) · [Mac preview](https://github.com/artemoffM8/ORBIT-Observatory/releases/tag/v1.4.0)
 
 The first screen offers a 60-second tour with a simulated pass over Chamonix. Use the question mark next to the ORBIT logo to open **Quick start** again. To switch between English and Russian, use **ORBIT → Language**.
 
-![ORBIT Observatory with Rewind, Live Sky and the plan in the top bar](../images/observatory.jpg)
+![ORBIT Observatory with Rewind, Live Sky and the plan in the top bar](../images/panorama.png)
 
 ## Watch a satellite cross the Moon
 
@@ -16,7 +16,7 @@ The first screen offers a 60-second tour with a simulated pass over Chamonix. Us
 
 Choose **Rewind** at the top. Choose your site, facing direction and approximate time. Draw in the direction the light traveled. Enter a duration if you remember it. Start with **Show example** to see a complete trace.
 
-If several candidates appear, compare them before choosing **Fly to satellite**. Two objects can travel along almost the same apparent path. A match can also be wrong when the object is absent from the catalog. After a flight, **Rewind** brings you back to the same line.
+For a close-up of a rocket body, select **Fly to stage**. The model is illustrative. If several candidates appear, compare them before choosing **Fly to satellite**. Two objects can travel along almost the same apparent path. A match can also be wrong when the object is absent from the catalog. After a flight, **Rewind** brings you back to the same line.
 
 Late in the evening every satellite above you can be in the shadow of the Earth. ORBIT then explains why nothing matches and offers the nearest time with a visible pass.
 
@@ -28,7 +28,7 @@ Open **Explore → Solar transits** and choose a crossing. A small error in the 
 
 ## Plan a real evening
 
-Choose the city or a custom site first. Review **Explore → Orbit data and skyline**. The teal segment under the chart marks satellite coverage. The chart uses the site's clock. The data panel shows UTC.
+Choose the city or a custom site first. If the catalog has expired, choose **Update orbits** beside the featured event. Review the source and download options before starting a request. You can also open **Explore → Orbit data and skyline**. Choose **Timeline** to reveal the chart. The teal segment under the chart marks satellite coverage. The chart uses the site's clock. The data panel shows UTC.
 
 Select a card to see a summary. Open **Details** for timing and geometry. Use **Save to plan** for upcoming events, then **My plan** to export an .ics file. The plan holds up to 12 visits with a five-minute gap. Calendar export needs time for a five-minute alert. Save your plan before changing the site, skyline or catalog, or quitting.
 
@@ -47,4 +47,4 @@ If Live Sky shows no satellites, first check the orbit window. If it covers the 
 | Details, bookmark, red light | I, B, N |
 | Close a panel | Esc |
 
-The app follows the Mac's Reduce Motion setting for camera transitions. The built-in interface comparison under **ORBIT → Compare Nightfall and Focus** uses a separate demo and records task times locally.
+The app follows the Mac's Reduce Motion setting for camera transitions.

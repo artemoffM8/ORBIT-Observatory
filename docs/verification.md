@@ -1,10 +1,10 @@
 # What we checked
 
-[Gallery](../README.md) · [Release files](https://github.com/artemoffM8/ORBIT-Observatory/releases/tag/v1.3.0) · [Data and privacy](privacy.md)
+[Gallery](../README.md) · [Release files](https://github.com/artemoffM8/ORBIT-Observatory/releases/tag/v1.4.0) · [Data and privacy](privacy.md)
 
-## Preview build 16
+## Preview build 21
 
-The app in English and Russian targets macOS 14 or later on Apple silicon with Metal. A clean Release build was produced with Xcode 27.3. We launched the unzipped application on a Mac, traced a pass, flew to the matching satellite and returned to the same line. We opened lunar and solar transits, eclipses and Duet in the app. Other Mac models and the minimum macOS version have not been independently tested.
+ORBIT 1.4.0 runs in English and Russian on Apple silicon with Metal and macOS 14 or later. A clean Xcode 27.3 build passed the catalog and simulation checks and rendered three Metal frames. The extracted app matched the build byte for byte. Other Mac models and the minimum macOS version have not been independently tested.
 
 The build has an ad hoc signature. It lacks Developer ID signing and Apple notarization, so macOS may block launch after download. Keep system protections enabled. [Apple's guide to downloaded apps](https://support.apple.com/en-us/102445)
 
@@ -12,7 +12,7 @@ The Mac ZIP contains the compiled app and its resources. Compare its SHA-256 dig
 
 ## Rewind under controlled conditions
 
-The benchmark generated 1,295 traces from available passes in the bundled catalog. Each trace uses eleven unevenly spaced samples along a 100-second segment, perturbed angles and a midpoint shifted by 37 seconds. The timed search uses a 90-second duration estimate and a two-minute tolerance.
+The previous benchmark generated 1,295 traces from available passes in the bundled catalog. Each trace uses eleven unevenly spaced samples along a 100-second segment, perturbed angles and a midpoint shifted by 37 seconds. The timed search uses a 90-second duration estimate and a two-minute tolerance.
 
 | Question | Observed result |
 | --- | ---: |
@@ -26,10 +26,11 @@ These trials use synthetic observations generated from the same model used for m
 
 ## Other checks
 
-- 119 XCTest cases passed. Navigation checks covered 630 scene transitions. Planner checks covered 273 windows across 13 sites and three skyline profiles.
+- Build 21 passed 124 XCTest cases with recorded input files, including five new checks for station modules, catalog names and featured events. Offline layout checks covered 30 renders across both languages and two window sizes.
+- In version 1.3, navigation checks covered 630 scene transitions. Planner checks covered 273 windows across 13 sites and three skyline profiles.
 - **Live downloads** · On 27 December 2026 a CelesTrak Visual request succeeded. Later that day CelesTrak did not respond. Automatic then offered a SatNOGS catalog with 932 objects, and the previous catalog stayed in place until we accepted it. An earlier request for the CelesTrak Active group returned HTTP 403.
 - Both silent H.264 films from version 1.0.0 contain 720 frames over 24 seconds at 30 fps. Every frame was decoded and timestamps were checked. Each film has one video track.
-- Independent usability testing with first-time observers is still needed. The built-in task comparison is available for that work.
+- Independent usability testing with first-time observers is still needed.
 
 ## Transits and eclipses
 
